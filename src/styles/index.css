@@ -1,0 +1,178 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/outfit';
+@import '@fontsource-variable/plus-jakarta-sans';
+
+@theme {
+  --color-brand: #2edb2a;
+  --color-emerald-1: #059669;
+  --color-emerald-2: #10b981;
+  --color-deep: #15803d;
+  --color-navy: #0f172a;
+  --color-slate: #64748b;
+  --color-page: #f8fafc;
+  --color-mint: #ecfdf5;
+  --color-mint-line: #c9f2dc;
+  --color-violet: #8b5cf6;
+  --color-amber: #f59e0b;
+
+  --font-heading: 'Outfit Variable', 'Outfit', system-ui, sans-serif;
+  --font-sans: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', system-ui, sans-serif;
+
+  --radius-control: 12px;
+  --radius-card: 24px;
+  --shadow-soft: 0 1px 2px rgb(15 23 42 / 0.04), 0 12px 32px -12px rgb(15 23 42 / 0.12);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 88px;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-page font-sans text-slate antialiased;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-heading text-navy;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  button,
+  summary {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-emerald-1);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+}
+
+@layer components {
+  .wrap {
+    width: 100%;
+    max-width: 1280px;
+    margin-inline: auto;
+    padding-left: max(20px, env(safe-area-inset-left));
+    padding-right: max(20px, env(safe-area-inset-right));
+  }
+
+  .section {
+    padding-block: clamp(64px, 8vw, 112px);
+  }
+
+  .h2 {
+    font-size: clamp(1.875rem, 1.3rem + 2.2vw, 3rem);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+
+  .lede {
+    max-width: 60ch;
+    margin-top: 16px;
+    font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem);
+  }
+
+  .btn {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-control px-6 py-3 font-bold text-navy;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+  }
+
+  .btn:active {
+    transform: translateY(1px);
+  }
+
+  .btn-main {
+    background-image: linear-gradient(100deg, var(--color-emerald-2), var(--color-emerald-1));
+    box-shadow: 0 8px 20px -8px rgb(5 150 105 / 0.6);
+  }
+
+  .btn-plain {
+    @apply border border-mint-line bg-white;
+  }
+
+  @media (hover: hover) {
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-main:hover {
+      box-shadow: 0 12px 26px -8px rgb(5 150 105 / 0.75);
+    }
+
+    .btn-plain:hover {
+      @apply bg-mint;
+    }
+  }
+
+  .card {
+    @apply rounded-card border border-mint-line bg-white shadow-soft;
+  }
+
+  /* Signature strip, from the smart ordering screen. */
+  .strip {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .strip::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: 6px;
+    background: linear-gradient(90deg, var(--color-emerald-2), var(--color-amber), var(--color-violet));
+  }
+
+  .tile {
+    @apply grid size-11 shrink-0 place-items-center rounded-control;
+  }
+
+  .field {
+    @apply block min-h-13 w-full rounded-control border border-slate-300 bg-white px-4 py-3 text-navy;
+    font-size: 1rem;
+  }
+
+  .field:focus {
+    outline: 3px solid rgb(16 185 129 / 0.35);
+    outline-offset: 0;
+    border-color: var(--color-emerald-1);
+  }
+
+  .field[aria-invalid='true'] {
+    border-color: #dc2626;
+  }
+
+  .no-bar {
+    scrollbar-width: none;
+  }
+
+  .no-bar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
