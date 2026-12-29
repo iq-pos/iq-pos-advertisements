@@ -1,6 +1,7 @@
 import { CircleAlert, CircleCheck, LoaderCircle } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import type { FormEvent, InputHTMLAttributes, ReactNode } from 'react';
+import { Reveal, StaggerItem } from '../components/Motion';
 import { PLANS } from '../config/pricing';
 import type { PlanId } from '../config/pricing';
 import { API_URL } from '../config/site';
@@ -133,24 +134,27 @@ export function EnquiryForm({ plan }: { plan: { id: PlanId } | null }) {
   return (
     <section id="demo" aria-labelledby="demo-title" className="section bg-mint">
       <div className="wrap grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)] lg:gap-16">
-        <div>
+        <Reveal>
           <h2 id="demo-title" className="h2">
             Book a demo or ask for a quote
           </h2>
           <p className="lede">Tell us a little about your business. Fields marked * are required.</p>
           <ol className="mt-8 space-y-4">
             {NEXT_STEPS.map((step, index) => (
-              <li key={step} className="flex items-center gap-4 font-semibold text-navy">
-                <span aria-hidden="true" className="tile border border-mint-line bg-white font-heading text-lg text-deep">
-                  {index + 1}
-                </span>
-                {step}
-              </li>
+              <StaggerItem key={step} index={index} step={0.09} y={14}>
+                <li className="flex items-center gap-4 font-semibold text-navy">
+                  <span aria-hidden="true" className="tile border border-mint-line bg-white font-heading text-lg text-deep shadow-sm">
+                    {index + 1}
+                  </span>
+                  {step}
+                </li>
+              </StaggerItem>
             ))}
           </ol>
-        </div>
+        </Reveal>
 
-        <div className="card strip p-5 pt-9 sm:p-9 sm:pt-12">
+        <Reveal delay={0.1}>
+          <div className="card strip p-5 pt-9 sm:p-9 sm:pt-12">
           {status === 'sent' ? (
             <div ref={done} tabIndex={-1} className="flex min-h-96 flex-col items-center justify-center text-center outline-none">
               <CircleCheck aria-hidden="true" className="size-14 text-emerald-1" />
@@ -231,6 +235,7 @@ export function EnquiryForm({ plan }: { plan: { id: PlanId } | null }) {
             </form>
           )}
         </div>
+        </Reveal>
       </div>
     </section>
   );

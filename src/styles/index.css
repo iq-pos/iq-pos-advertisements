@@ -87,16 +87,28 @@
 
   .btn {
     @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-control px-6 py-3 font-bold text-navy;
-    transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, background-color 0.2s ease;
   }
 
   .btn:active {
-    transform: translateY(1px);
+    transform: translateY(1px) scale(0.99);
   }
 
   .btn-main {
     background-image: linear-gradient(100deg, var(--color-emerald-2), var(--color-emerald-1));
     box-shadow: 0 8px 20px -8px rgb(5 150 105 / 0.6);
+  }
+
+  .btn-main::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(105deg, transparent 25%, rgb(255 255 255 / 0.28) 50%, transparent 75%);
+    transform: translateX(-120%);
+    transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
   }
 
   .btn-plain {
@@ -105,11 +117,15 @@
 
   @media (hover: hover) {
     .btn:hover {
-      transform: translateY(-1px);
+      transform: translateY(-2px);
     }
 
     .btn-main:hover {
-      box-shadow: 0 12px 26px -8px rgb(5 150 105 / 0.75);
+      box-shadow: 0 14px 28px -8px rgb(5 150 105 / 0.72);
+    }
+
+    .btn-main:hover::after {
+      transform: translateX(120%);
     }
 
     .btn-plain:hover {
@@ -119,6 +135,13 @@
 
   .card {
     @apply rounded-card border border-mint-line bg-white shadow-soft;
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+  }
+
+  .card-lift:hover {
+    transform: translateY(-4px);
+    border-color: var(--color-emerald-2);
+    box-shadow: 0 10px 24px -10px rgb(15 23 42 / 0.08), 0 24px 48px -18px rgb(5 150 105 / 0.2);
   }
 
   /* Signature strip, from the smart ordering screen. */
@@ -132,11 +155,38 @@
     position: absolute;
     inset: 0 0 auto;
     height: 6px;
-    background: linear-gradient(90deg, var(--color-emerald-2), var(--color-amber), var(--color-violet));
+    background: linear-gradient(90deg, var(--color-emerald-2), var(--color-amber), var(--color-violet), var(--color-emerald-2));
+    background-size: 200% 100%;
+    animation: strip-shimmer 8s linear infinite;
+  }
+
+  .hero-fade {
+    animation: hero-fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .hero-delay-1 {
+    animation-delay: 80ms;
+  }
+
+  .hero-delay-2 {
+    animation-delay: 160ms;
+  }
+
+  .hero-delay-3 {
+    animation-delay: 240ms;
+  }
+
+  .float-gentle {
+    animation: float-gentle 5.5s ease-in-out infinite;
+  }
+
+  .orb-drift {
+    animation: orb-drift 10s ease-in-out infinite;
   }
 
   .tile {
     @apply grid size-11 shrink-0 place-items-center rounded-control;
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .field {
@@ -161,6 +211,60 @@
   .no-bar::-webkit-scrollbar {
     display: none;
   }
+}
+
+@keyframes hero-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float-gentle {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
+@keyframes orb-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-14px, 12px, 0) scale(1.06);
+  }
+}
+
+@keyframes strip-shimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 200% 50%;
+  }
+}
+
+@keyframes status-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgb(16 185 129 / 0.5);
+  }
+  50% {
+    box-shadow: 0 0 0 7px rgb(16 185 129 / 0);
+  }
+}
+
+.status-pulse {
+  animation: status-pulse 2.2s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -3,6 +3,7 @@ import { Check, ChefHat, ChartColumn, Monitor, Printer, RotateCcw, Smartphone } 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { ComponentType, ReactNode } from 'react';
 import { Juice } from '../components/Juice';
+import { Reveal } from '../components/Motion';
 import { useReducedMotionSafe } from '../lib/useReducedMotionSafe';
 
 const STEP_MS = 1500;
@@ -210,7 +211,7 @@ export function Journey() {
   return (
     <section aria-labelledby="journey-title" className="section">
       <div className="wrap">
-        <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
+        <Reveal className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
           <div>
             <h2 id="journey-title" className="h2">
               Follow one order, from phone to report
@@ -222,7 +223,7 @@ export function Journey() {
               <RotateCcw className="size-4" /> Replay
             </button>
           )}
-        </div>
+        </Reveal>
 
         <ol ref={list} className="mt-12 grid gap-0 lg:grid-cols-5 lg:gap-5">
           {STATIONS.map(({ title, text, Icon, Scene }, index) => {

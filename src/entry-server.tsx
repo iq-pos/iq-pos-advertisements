@@ -15,7 +15,7 @@ export const PAGES = [
 ];
 
 function structuredData() {
-  const { phone, email, address } = CONTACT;
+  const { phones, email, instagram, address } = CONTACT;
   return {
     '@context': 'https://schema.org',
     '@graph': [
@@ -26,9 +26,10 @@ function structuredData() {
         parentOrganization: { '@type': 'Organization', name: COMPANY },
         url: SITE_URL,
         logo: `${SITE_URL}/icon-512.png`,
-        ...(phone && { telephone: phone }),
+        ...(phones.length > 0 && { telephone: phones[0] }),
         ...(email && { email }),
         ...(address && { address }),
+        ...(instagram && { sameAs: [instagram] }),
       },
       {
         '@type': 'SoftwareApplication',
@@ -101,5 +102,5 @@ export function render(page: (typeof PAGES)[number]) {
 }
 
 export const missingContact = Object.entries(CONTACT)
-  .filter(([, value]) => !value)
+  .filter(([, value]) => (Array.isArray(value) ? value.length === 0 : !value))
   .map(([name]) => name);

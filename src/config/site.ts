@@ -1,12 +1,18 @@
 export const SITE_URL = 'https://iqpos.in';
 export const COMPANY = 'IQvisionTech';
 
-// TODO: fill in the missing contact details. While a value is null, the live
-// site leaves it out and "npm run dev" shows a TODO in the footer.
-export const CONTACT: { phone: string | null; email: string | null; address: string | null } = {
-  phone: null, // TODO: for example '+91 98765 43210'
-  email: null, // TODO
-  address: null, // TODO
+export const CONTACT: {
+  phones: string[];
+  email: string | null;
+  instagram: string | null;
+  instagramHandle: string | null;
+  address: string | null;
+} = {
+  phones: ['+91 95976 79978', '+91 78100 88486'],
+  email: 'iq.restaurent.pos@gmail.com',
+  instagram: 'https://www.instagram.com/iq_billing_software?hvrq=MXdndWFoZmlwempoMQ%3D%3D&utm_source=qr',
+  instagramHandle: '@iq_billing_software',
+  address: null,
 };
 
 export const API_URL = String(import.meta.env.VITE_API_URL ?? '').replace(/\/+$/, '');

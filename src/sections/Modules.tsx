@@ -1,8 +1,9 @@
+import { AnimatePresence, m } from 'framer-motion';
 import { Check } from 'lucide-react';
 import { useRef, useState } from 'react';
 import type { KeyboardEvent, ReactNode } from 'react';
-import { Phone, Tablet, Terminal } from '../components/Devices';
-import { DeliveryArt, DineInArt, RetailArt } from '../components/ModuleArt';
+import { Phone, Terminal } from '../components/Devices';
+import { EASE_OUT, Reveal } from '../components/Motion';
 import { PhoneMenu } from '../components/PhoneMenu';
 import { Screenshot } from '../components/Screenshot';
 
@@ -36,11 +37,10 @@ const MODULES: Module[] = [
     title: 'See every table at a glance',
     points: ['Lay out your floors and tables', 'Keep an order open while guests are seated', 'Send items to the kitchen from the table'],
     visual: (
-      <Tablet>
-        <DineInArt />
-      </Tablet>
+      <Terminal>
+        <Screenshot name="dine-in" sizes={SIZES} alt="Dine In screen showing floors and table availability status" />
+      </Terminal>
     ),
-    drawn: true,
   },
   {
     id: 'delivery',
@@ -48,11 +48,10 @@ const MODULES: Module[] = [
     title: 'Track orders after they leave',
     points: ['Take delivery orders in the same system', 'Assign a delivery partner', 'Follow each order until it is delivered'],
     visual: (
-      <Tablet>
-        <DeliveryArt />
-      </Tablet>
+      <Terminal>
+        <Screenshot name="delivery" sizes={SIZES} alt="Food Delivery Orders screen listing pending orders, customer addresses and partner assignment" />
+      </Terminal>
     ),
-    drawn: true,
   },
   {
     id: 'retail',
@@ -60,11 +59,10 @@ const MODULES: Module[] = [
     title: 'Scan and bill at the counter',
     points: ['Add items with a barcode scanner', 'Print barcode and price labels', 'Track stock as you sell'],
     visual: (
-      <Tablet>
-        <RetailArt />
-      </Tablet>
+      <Terminal>
+        <Screenshot name="retail" sizes={SIZES} alt="Retail product variation screen showing sizes, colours, SKU, barcode and stock count" />
+      </Terminal>
     ),
-    drawn: true,
   },
   {
     id: 'kitchen',
@@ -124,12 +122,14 @@ export function Modules() {
   return (
     <section id="modules" aria-labelledby="modules-title" className="section bg-white">
       <div className="wrap">
-        <h2 id="modules-title" className="h2">
-          Use the parts your business needs
-        </h2>
-        <p className="lede">Start with the counter. Add tables, kitchen, delivery or phone ordering when you want them.</p>
+        <Reveal>
+          <h2 id="modules-title" className="h2">
+            Use the parts your business needs
+          </h2>
+          <p className="lede">Start with the counter. Add tables, kitchen, delivery or phone ordering when you want them.</p>
+        </Reveal>
 
-        <div className="mt-10 grid gap-8 lg:mt-14 lg:grid-cols-[220px_minmax(0,1fr)] lg:gap-12">
+        <Reveal delay={0.08} className="mt-10 grid gap-8 lg:mt-14 lg:grid-cols-[220px_minmax(0,1fr)] lg:gap-12">
           <div
             role="tablist"
             aria-label="Modules"
@@ -149,8 +149,10 @@ export function Modules() {
                 aria-selected={index === selected}
                 tabIndex={index === selected ? 0 : -1}
                 onClick={() => select(index)}
-                className={`min-h-12 shrink-0 snap-center rounded-control border-2 px-5 text-left font-bold whitespace-nowrap text-navy transition-colors ${
-                  index === selected ? 'border-brand bg-mint' : 'border-slate-200 bg-white hover:border-mint-line hover:bg-mint'
+                className={`min-h-12 shrink-0 snap-center rounded-control border-2 px-5 text-left font-bold whitespace-nowrap text-navy transition-all duration-200 ${
+                  index === selected
+                    ? 'border-brand bg-mint shadow-sm lg:translate-x-1'
+                    : 'border-slate-200 bg-white hover:border-mint-line hover:bg-mint'
                 }`}
               >
                 {module.name}
@@ -158,36 +160,52 @@ export function Modules() {
             ))}
           </div>
 
-          {MODULES.map((module, index) => (
-            <div
-              key={module.id}
-              role="tabpanel"
-              id={`panel-${module.id}`}
-              aria-labelledby={`tab-${module.id}`}
-              tabIndex={0}
-              hidden={index !== selected}
-              className="min-w-0"
-            >
-              <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,1.9fr)_minmax(0,1fr)] lg:gap-10">
-                <div className="rounded-card bg-mint p-4 sm:p-8">
-                  {module.visual}
-                  {module.drawn && <p className="mt-4 text-center text-sm">Illustration</p>}
-                </div>
-                <div>
-                  <h3 className="text-2xl leading-tight font-semibold">{module.title}</h3>
-                  <ul className="mt-5 space-y-3">
-                    {module.points.map((point) => (
-                      <li key={point} className="flex gap-3">
-                        <Check aria-hidden="true" className="mt-1 size-5 shrink-0 text-emerald-1" strokeWidth={3} />
-                        {point}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
+          <div className="min-w-0">
+            <AnimatePresence mode="wait" initial={false}>
+              {MODULES.map(
+                (module, index) =>
+                  index === selected && (
+                    <m.div
+                      key={module.id}
+                      role="tabpanel"
+                      id={`panel-${module.id}`}
+                      aria-labelledby={`tab-${module.id}`}
+                      tabIndex={0}
+                      initial={{ opacity: 0, y: 12 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -10 }}
+                      transition={{ duration: 0.28, ease: EASE_OUT }}
+                      className="min-w-0"
+                    >
+                      <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,1.9fr)_minmax(0,1fr)] lg:gap-10">
+                        <div className="rounded-card bg-mint p-4 transition-transform duration-300 hover:scale-[1.01] sm:p-8">
+                          {module.visual}
+                          {module.drawn && <p className="mt-4 text-center text-sm">Illustration</p>}
+                        </div>
+                        <div>
+                          <h3 className="text-2xl leading-tight font-semibold">{module.title}</h3>
+                          <ul className="mt-5 space-y-3">
+                            {module.points.map((point, pointIndex) => (
+                              <m.li
+                                key={point}
+                                initial={{ opacity: 0, x: 10 }}
+                                animate={{ opacity: 1, x: 0 }}
+                                transition={{ duration: 0.28, delay: 0.05 + pointIndex * 0.06, ease: EASE_OUT }}
+                                className="flex gap-3"
+                              >
+                                <Check aria-hidden="true" className="mt-1 size-5 shrink-0 text-emerald-1" strokeWidth={3} />
+                                {point}
+                              </m.li>
+                            ))}
+                          </ul>
+                        </div>
+                      </div>
+                    </m.div>
+                  )
+              )}
+            </AnimatePresence>
+          </div>
+        </Reveal>
       </div>
     </section>
   );
