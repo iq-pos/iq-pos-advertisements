@@ -19,7 +19,21 @@ export function Logo({ onDark = false }: { onDark?: boolean }) {
 
 export function Header() {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [progress, setProgress] = useState(0);
   const button = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    const onScroll = () => {
+      const y = window.scrollY;
+      setScrolled(y > 12);
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      setProgress(max > 0 ? Math.min(1, Math.max(0, y / max)) : 0);
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   useEffect(() => {
     if (!open) return;
@@ -40,12 +54,18 @@ export function Header() {
   }, [open]);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-mint-line bg-white">
+    <header
+      className={`sticky top-0 z-50 border-b transition-all duration-300 ${
+        scrolled
+          ? 'border-mint-line/80 bg-white/90 shadow-[0_8px_24px_-16px_rgb(15_23_42/0.22)] backdrop-blur-md'
+          : 'border-mint-line bg-white'
+      }`}
+    >
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:rounded-control focus:bg-white focus:px-4 focus:py-3 focus:font-bold focus:text-navy">
         Skip to content
       </a>
       <div className="wrap flex h-16 items-center justify-between gap-6 lg:h-[72px]">
-        <a href="/" aria-label="IQ POS home" className="flex min-h-11 items-center">
+        <a href="/" aria-label="IQ POS home" className="flex min-h-11 items-center transition-transform duration-200 hover:scale-[1.02]">
           <Logo />
         </a>
         <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
@@ -70,6 +90,11 @@ export function Header() {
           {open ? <X /> : <Menu />}
         </button>
       </div>
+      <div
+        aria-hidden="true"
+        className="pointer-events-none h-[3px] w-full origin-left bg-linear-to-r from-emerald-2 via-amber to-violet transition-transform duration-150"
+        style={{ transform: `scaleX(${progress})`, opacity: scrolled ? 1 : 0 }}
+      />
       <nav
         id="mobile-menu"
         aria-label="Main"

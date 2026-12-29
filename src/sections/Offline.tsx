@@ -1,6 +1,7 @@
 import { AnimatePresence, m } from 'framer-motion';
 import { Check, Clock, Cloud, CloudOff, Plus, ReceiptText } from 'lucide-react';
 import { useEffect, useState } from 'react';
+import { Reveal } from '../components/Motion';
 
 interface Bill {
   id: number;
@@ -58,7 +59,7 @@ export function Offline() {
   return (
     <section aria-labelledby="offline-title" className="section bg-navy text-slate-300">
       <div className="wrap grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
-        <div>
+        <Reveal>
           <h2 id="offline-title" className="h2 text-white">
             Internet down? Keep the queue moving
           </h2>
@@ -87,14 +88,18 @@ export function Offline() {
               </ul>
             </div>
           </div>
-        </div>
+        </Reveal>
 
-        <div className="card overflow-hidden border-0 text-slate">
-          <div className={`flex items-center justify-between gap-4 px-5 py-4 transition-colors sm:px-7 ${online ? 'bg-emerald-100' : 'bg-amber-100'}`}>
-            <span className="flex items-center gap-3 font-bold text-navy">
-              {online ? <Cloud aria-hidden="true" /> : <CloudOff aria-hidden="true" />}
-              {online ? 'Online' : 'Offline'}
-            </span>
+        <Reveal delay={0.12}>
+          <div className="card overflow-hidden border-0 text-slate">
+            <div className={`flex items-center justify-between gap-4 px-5 py-4 transition-colors sm:px-7 ${online ? 'bg-emerald-100' : 'bg-amber-100'}`}>
+              <span className="flex items-center gap-3 font-bold text-navy">
+                <span className="relative flex items-center justify-center">
+                  {online ? <Cloud aria-hidden="true" /> : <CloudOff aria-hidden="true" />}
+                  {online && <span aria-hidden="true" className="status-pulse absolute -top-0.5 -right-0.5 size-2 rounded-full bg-emerald-1" />}
+                </span>
+                {online ? 'Online' : 'Offline'}
+              </span>
             <button
               type="button"
               role="switch"
@@ -142,6 +147,7 @@ export function Offline() {
             </button>
           </div>
         </div>
+        </Reveal>
       </div>
     </section>
   );

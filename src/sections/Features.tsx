@@ -1,6 +1,7 @@
 import { m } from 'framer-motion';
 import { Banknote, Barcode, HandCoins, Percent, Printer, ReceiptText, SlidersHorizontal, Tags, TicketPercent } from 'lucide-react';
 import { useState } from 'react';
+import { EASE_OUT, Reveal, StaggerItem } from '../components/Motion';
 import { Screenshot } from '../components/Screenshot';
 
 const REPORTS = {
@@ -50,11 +51,13 @@ function Reports() {
         {values.map((value, index) => (
           <div key={`${period}-${index}`} className="flex h-full flex-1 flex-col justify-end gap-2 text-center text-sm">
             <m.div
-              initial={{ scaleY: 0.3 }}
-              animate={{ scaleY: 1 }}
-              transition={{ duration: 0.4, delay: index * 0.02 }}
+              initial={{ scaleY: 0.2, opacity: 0.5 }}
+              animate={{ scaleY: 1, opacity: 1 }}
+              transition={{ duration: 0.45, delay: index * 0.03, ease: EASE_OUT }}
               style={{ height: `${value}%` }}
-              className={`origin-bottom rounded-t-lg ${index === values.length - 1 ? 'bg-emerald-1' : 'bg-emerald-200'}`}
+              className={`origin-bottom rounded-t-lg transition-colors duration-200 hover:bg-emerald-1 ${
+                index === values.length - 1 ? 'bg-emerald-1' : 'bg-emerald-200'
+              }`}
             />
             {labels[index]}
           </div>
@@ -69,37 +72,45 @@ export function Features() {
   return (
     <section id="features" aria-labelledby="features-title" className="section">
       <div className="wrap">
-        <h2 id="features-title" className="h2">
-          Everything the counter needs, every day
-        </h2>
+        <Reveal>
+          <h2 id="features-title" className="h2">
+            Everything the counter needs, every day
+          </h2>
+        </Reveal>
         <div className="mt-10 grid gap-6 lg:mt-14 lg:grid-cols-2">
-          <Reports />
-          <div className="card flex flex-col overflow-hidden">
-            <div className="p-6 sm:p-8">
-              <h3 className="text-2xl font-semibold">Sales history</h3>
-              <p className="mt-3 max-w-[48ch]">Find any past order by date or status, open its receipt, and see what is still pending.</p>
+          <StaggerItem index={0} step={0.1}>
+            <Reports />
+          </StaggerItem>
+          <StaggerItem index={1} step={0.1}>
+            <div className="card card-lift flex h-full flex-col overflow-hidden">
+              <div className="p-6 sm:p-8">
+                <h3 className="text-2xl font-semibold">Sales history</h3>
+                <p className="mt-3 max-w-[48ch]">Find any past order by date or status, open its receipt, and see what is still pending.</p>
+              </div>
+              <div className="relative mt-auto ml-6 min-h-56 flex-1 overflow-hidden rounded-tl-2xl border-t border-l border-slate-200 sm:ml-8">
+                <Screenshot
+                  name="sales-history"
+                  sizes="(min-width: 1024px) 760px, 130vw"
+                  alt="Sales history in the IQ POS admin panel, with order totals by status and a list of recent orders"
+                  className="absolute top-0 left-0 h-full! w-auto! max-w-none min-w-full object-cover object-left-top transition-transform duration-500 hover:scale-[1.02]"
+                />
+              </div>
             </div>
-            <div className="relative mt-auto ml-6 min-h-56 flex-1 overflow-hidden rounded-tl-2xl border-t border-l border-slate-200 sm:ml-8">
-              <Screenshot
-                name="sales-history"
-                sizes="(min-width: 1024px) 760px, 130vw"
-                alt="Sales history in the IQ POS admin panel, with order totals by status and a list of recent orders"
-                className="absolute top-0 left-0 h-full! w-auto! max-w-none min-w-full object-cover object-left-top"
-              />
-            </div>
-          </div>
+          </StaggerItem>
         </div>
         <ul className="mt-14 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
-          {FEATURES.map(({ title, text, Icon, color }) => (
-            <li key={title} className="flex gap-4">
-              <span aria-hidden="true" className={`tile ${color}`}>
-                <Icon className="size-5" />
-              </span>
-              <div>
-                <h3 className="text-lg font-semibold">{title}</h3>
-                <p className="mt-1 text-base">{text}</p>
-              </div>
-            </li>
+          {FEATURES.map(({ title, text, Icon, color }, index) => (
+            <StaggerItem key={title} index={index} step={0.04} y={16}>
+              <li className="group flex gap-4 rounded-2xl p-2 -m-2 transition-colors duration-200 hover:bg-white/80">
+                <span aria-hidden="true" className={`tile ${color} group-hover:scale-110 group-hover:-rotate-3`}>
+                  <Icon className="size-5" />
+                </span>
+                <div>
+                  <h3 className="text-lg font-semibold">{title}</h3>
+                  <p className="mt-1 text-base">{text}</p>
+                </div>
+              </li>
+            </StaggerItem>
           ))}
         </ul>
       </div>

@@ -1,7 +1,7 @@
 // Turns the built app into static HTML files. Runs at the end of "npm run build".
 import { readFile, readdir, rm, writeFile } from 'node:fs/promises';
 
-const { PAGES, missingContact, render } = await import('../.ssr/entry-server.js');
+const { PAGES, render } = await import('../.ssr/entry-server.js');
 const template = await readFile('dist/index.html', 'utf8');
 
 // Load the two Latin fonts early, so text does not shift when they arrive.
@@ -16,7 +16,3 @@ for (const page of PAGES) {
   console.log(`Prerendered ${page.path} to dist/${page.file}`);
 }
 await rm('.ssr', { recursive: true });
-
-if (missingContact.length > 0) {
-  console.warn(`\nTODO: add ${missingContact.join(', ')} in src/config/site.ts. They are hidden on the site until then.`);
-}

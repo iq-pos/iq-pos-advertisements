@@ -1,5 +1,8 @@
 const FILES = {
   'quick-sale': { width: 1556, height: 968 },
+  'dine-in': { width: 1577, height: 841 },
+  delivery: { width: 1573, height: 852 },
+  retail: { width: 1578, height: 850 },
   kitchen: { width: 1553, height: 967 },
   'sales-history': { width: 1530, height: 878 },
 } as const;

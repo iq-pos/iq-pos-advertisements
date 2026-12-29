@@ -8,7 +8,7 @@ export interface PhotoSlot {
 }
 
 export const PHOTOS: Record<'counter' | 'table' | 'retail', PhotoSlot> = {
-  counter: { src: null, alt: 'A juice shop cashier billing on an IQ POS terminal' },
-  table: { src: null, alt: 'A customer ordering from a phone at a restaurant table' },
-  retail: { src: null, alt: 'A shop cashier scanning a product barcode beside a label printer' },
+  counter: { src: '/photos/counter.webp', alt: 'A juice shop cashier billing on an IQ POS terminal' },
+  table: { src: '/photos/table.webp', alt: 'A customer ordering from a phone at a restaurant table' },
+  retail: { src: '/photos/retail.webp', alt: 'A shop cashier scanning a product barcode beside a label printer' },
 };
